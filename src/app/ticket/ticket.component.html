@@ -1,0 +1,100 @@
+<div class="container">
+
+  <!-- CREATE TICKET -->
+  <h2>Create Ticket</h2>
+
+  <div class="form-row">
+    <input
+      type="email"
+      [(ngModel)]="email"
+      placeholder="Email"
+    />
+  </div>
+
+  <div class="form-row">
+    <input
+      type="text"
+      [(ngModel)]="subject"
+      placeholder="Subject"
+    />
+  </div>
+
+  <div class="form-row">
+    <textarea
+      [(ngModel)]="description"
+      placeholder="Description"
+      rows="3"
+    ></textarea>
+  </div>
+
+  <button class="btn" (click)="createTicket()">Create Ticket</button>
+
+  <hr />
+
+  <!-- TICKETS LIST -->
+  <h2>Tickets List</h2>
+
+  <table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let t of tickets">
+        <td>{{ t.id }}</td>
+        <td>{{ t.requester?.email }}</td>
+        <td>{{ t.subject }}</td>
+        <td>{{ t.status }}</td>
+        <td>
+          <!-- UPDATE -->
+          <button (click)="startEdit(t)">
+            Update
+          </button>
+
+          <!-- DELETE -->
+          <button (click)="deleteTicket(t.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+
+      <tr *ngIf="tickets.length === 0">
+        <td colspan="7" align="center">No tickets found</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+
+<div *ngIf="isEditMode" style="border:1px solid #ccc; padding:15px; margin-top:15px;">
+
+  <h3>Update Ticket</h3>
+
+  <div>
+    <input
+      type="text"
+      [(ngModel)]="subject"
+      placeholder="Update Subject"
+    />
+  </div>
+
+  <div>
+    <select [(ngModel)]="status">
+      <option [value]="2">Open</option>
+      <option [value]="3">Pending</option>
+      <option [value]="4">Resolved</option>
+      <option [value]="5">Closed</option>
+    </select>
+  </div>
+
+  <button (click)="saveUpdatedTicket()">Save</button>
+  <button (click)="isEditMode = false">Cancel</button>
+
+</div>

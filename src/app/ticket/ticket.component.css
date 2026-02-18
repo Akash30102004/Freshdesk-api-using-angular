@@ -1,0 +1,119 @@
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Headings */
+h2, h3 {
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+/* Form rows */
+.form-row {
+  margin-bottom: 15px;
+}
+
+/* Inputs & textarea */
+input[type="email"],
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+}
+
+/* Buttons */
+button,
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 5px;
+  transition: 0.3s ease;
+}
+
+/* Primary Button */
+.btn,
+button:first-of-type {
+  background-color: #4a90e2;
+  color: #fff;
+}
+
+.btn:hover,
+button:first-of-type:hover {
+  background-color: #357abd;
+}
+
+/* Delete Button */
+button:nth-of-type(2) {
+  background-color: #e74c3c;
+  color: white;
+}
+
+button:nth-of-type(2):hover {
+  background-color: #c0392b;
+}
+
+/* Table */
+table {
+  border-collapse: collapse;
+  margin-top: 15px;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #4a90e2;
+  color: white;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+  background-color: #f1f7ff;
+}
+
+/* Empty row */
+td[colspan] {
+  padding: 15px;
+  color: #777;
+}
+
+/* Edit Mode Box */
+div[style] {
+  background: #f8f9fa;
+  border-radius: 8px;
+}
